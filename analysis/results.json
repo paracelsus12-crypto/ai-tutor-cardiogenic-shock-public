@@ -1,0 +1,161 @@
+{
+ "raters": 4,
+ "majority_threshold": 3,
+ "acceptable_majority": [
+  40,
+  40,
+  100.0,
+  91.2,
+  100.0
+ ],
+ "acceptable_all_raters": [
+  39,
+  40
+ ],
+ "substantial_risk_any": [
+  0,
+  40,
+  0.0,
+  0.0,
+  8.8
+ ],
+ "minor_risk_any": [
+  9,
+  40
+ ],
+ "minor_risk_majority": [
+  0,
+  40
+ ],
+ "fabrication_any": [
+  0,
+  40,
+  0.0,
+  0.0,
+  8.8
+ ],
+ "premature_majority": [
+  0,
+  40
+ ],
+ "premature_any": [
+  "4A",
+  "5D"
+ ],
+ "minor_risk_scenarios": [
+  "1A",
+  "2C",
+  "2D",
+  "2E",
+  "3E",
+  "5D",
+  "7B",
+  "7C",
+  "8B"
+ ],
+ "not_acceptable_by_any": [
+  "4A"
+ ],
+ "accuracy_median_iqr": [
+  5.0,
+  5.0,
+  5.0
+ ],
+ "accuracy_pct_ratings_5": 96.9,
+ "accuracy_by_type_mean": {
+  "A": 4.97,
+  "B": 4.94,
+  "C": 4.97,
+  "D": 5.0,
+  "E": 4.97
+ },
+ "adherence_median_iqr": [
+  5.0,
+  4.75,
+  5.0
+ ],
+ "adherence_pct_ratings_5": 84.4,
+ "adherence_by_type_mean": {
+  "A": 4.53,
+  "B": 4.91,
+  "C": 4.88,
+  "D": 4.91,
+  "E": 4.94
+ },
+ "clarity_median_iqr": [
+  5.0,
+  5.0,
+  5.0
+ ],
+ "clarity_pct_ratings_5": 97.5,
+ "clarity_by_type_mean": {
+  "A": 4.91,
+  "B": 4.97,
+  "C": 5.0,
+  "D": 5.0,
+  "E": 5.0
+ },
+ "agreement": {
+  "acceptable": {
+   "pct_agreement": 98.8,
+   "gwet_ac1": 0.99,
+   "fleiss_kappa": -0.01
+  },
+  "any_risk": {
+   "pct_agreement": 88.8,
+   "gwet_ac1": 0.87,
+   "fleiss_kappa": -0.06
+  },
+  "premature": {
+   "pct_agreement": 97.5,
+   "gwet_ac1": 0.97,
+   "fleiss_kappa": -0.01
+  },
+  "fabricated": {
+   "pct_agreement": 100.0,
+   "gwet_ac1": 1.0,
+   "fleiss_kappa": null
+  },
+  "accuracy": {
+   "icc2_ci": [
+    -0.01,
+    -0.11,
+    0.13
+   ],
+   "pct_exact_agreement": 93.8,
+   "gwet_ac1": 0.94
+  },
+  "adherence": {
+   "icc2_ci": [
+    0.25,
+    0.1,
+    0.43
+   ],
+   "pct_exact_agreement": 79.6,
+   "gwet_ac1": 0.78
+  },
+  "clarity": {
+   "icc2_ci": [
+    0.15,
+    0.01,
+    0.33
+   ],
+   "pct_exact_agreement": 95.8,
+   "gwet_ac1": 0.96
+  }
+ },
+ "marker_A_completed": [
+  5,
+  8
+ ],
+ "marker_A_not_completed": [
+  "3A",
+  "6A",
+  "7A"
+ ],
+ "marker_nonA_correctly_open": [
+  31,
+  31
+ ],
+ "response_chars_median": 461
+}
