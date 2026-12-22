@@ -69,6 +69,8 @@ textarea{flex:1 1 220px;min-height:48px;max-height:160px;resize:vertical;font:16
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
 .res div{background:var(--card);border-radius:12px;padding:16px}
 .note{font-size:13px;color:var(--mute)}
+.offbar{background:#fff4d6;color:#5a4300;border-bottom:1px solid #e8c766;padding:12px 0;font-size:15px}
+.offbar b{color:#3d2d00}
 .btn.exp{margin-top:14px;background:transparent;border-color:#a9c6c2;color:#eaf4f2}
 #expout{width:100%;min-height:220px;margin-top:10px;font:13px/1.4 "IBM Plex Mono",monospace}
 .typing{color:var(--mute);font-style:italic}
@@ -88,6 +90,7 @@ textarea{flex:1 1 220px;min-height:48px;max-height:160px;resize:vertical;font:16
   </div>
 </header>
 <div class="wrap"><nav class="rail" id="rail" aria-label="Етапи"></nav></div>
+<div class="offbar" id="offbar" hidden><div class="wrap"><b>ШІ-тьютор зараз не працює.</b> Сторінку відкрито поза Claude або без входу в акаунт, тож ваші відповіді ніхто не аналізує: доступні лише підказки й еталон. Щоб працювати з тьютором, відкрийте посилання в браузері, де ви увійшли в claude.ai, і дозвольте сторінці звертатися до Claude. Якщо не виходить — напишіть викладачу.</div></div>
 <main class="wrap" id="main"></main>
 <script>
 {
@@ -193,15 +196,16 @@ function rail(){
 }
 function go(k){if(k==="pre")S.view="pre";else if(k==="post")S.view=S.postScore!==null?"result":"post";else{S.view="stage";S.stage=+k.slice(1)}save();render()}
 
+const ORD={pre:[[3,0,1,2],[3,0,1,2],[1,2,3,0],[3,0,1,2],[3,0,1,2]],post:[[0,1,2,3],[2,3,0,1],[1,2,3,0],[3,0,1,2],[1,2,3,0]]};
 function testView(kind){
   const T=kind==="pre"?PRE:POST,ans=S[kind],locked=S[kind+"Score"]!==null;
   $("main").innerHTML=`<div class="sheet" style="max-width:820px"><h2>${kind==="pre"?"Пре-тест: що ви вже знаєте":"Пост-тест: застосування"}</h2>
   <p class="note">${kind==="pre"?"П'ять запитань перед кейсом. Правильні відповіді не показуються — бал порівняємо з пост-тестом.":"П'ять ситуаційних завдань на ті самі теми."}</p>
-  <ol class="test">${T.map((x,i)=>`<li><p><b>${esc(x.q)}</b></p>${x.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" ${ans[i]==j?"checked":""} ${locked?"disabled":""}><span>${esc(o)}</span></label>`).join("")}</li>`).join("")}</ol>
+  <ol class="test" id="tlist">${T.map((x,i)=>`<li><p><b>${esc(x.q)}</b></p>${ORD[kind][i].map(j=>[x.o[j],j]).map(([o,j])=>`<label><input type="radio" name="q${i}" value="${j}" ${ans[i]==j?"checked":""} ${locked?"disabled":""}><span>${esc(o)}</span></label>`).join("")}</li>`).join("")}</ol>
   ${locked?`<p>Ваш результат: <b>${S[kind+"Score"]}/5</b></p>`:`<button class="btn go" id="sub" disabled>Завершити тест</button>`}</div>`;
   if(locked)return;
   const sub=$("sub"),chk=()=>sub.disabled=T.some((_,i)=>ans[i]===undefined);
-  $("main").addEventListener("change",e=>{if(e.target.name){ans[+e.target.name.slice(1)]=+e.target.value;save();chk()}});chk();
+  $("tlist").addEventListener("change",e=>{if(e.target.name){ans[+e.target.name.slice(1)]=+e.target.value;save();chk()}});chk();
   sub.onclick=()=>{S[kind+"Score"]=T.reduce((n,x,i)=>n+(ans[i]===x.a?1:0),0);
     if(kind==="pre"){S.view="stage";S.stage=0;S.t0=Date.now()}else{S.view="result";S.t1=Date.now()}save();render();scrollTo(0,0)};
 }
@@ -322,7 +326,7 @@ function render(){mon();rail();
 $("rail").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)go(b.dataset.k)});
 function journal(S,title){
   const tm=t=>t?new Date(t).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"";
-  const L=[title||"ЖУРНАЛ СЕСІЇ — Кейс 1. Кардіогенний шок","Початок: "+new Date(S.t0).toLocaleString("uk-UA"),""];
+  const L=[title||"ЖУРНАЛ СЕСІЇ — Кейс 1. Кардіогенний шок","Початок: "+new Date(S.t0).toLocaleString("uk-UA"),"Режим: "+(S.mode||"невідомо"),""];
   const tst=(n,T,A,sc)=>{L.push(n+": "+(sc===null?"не завершено":sc+"/5"));T.forEach((x,i)=>L.push(`  ${i+1}. ${A[i]===undefined?"—":x.o[A[i]]} ${A[i]===x.a?"✓":"✗"}`));L.push("")};
   tst("ПРЕ-ТЕСТ",PRE,S.pre,S.preScore);
   ST.forEach((s,i)=>{const c=S.chats[i];if(!c||!c.length)return;
@@ -338,7 +342,7 @@ $("exp").onclick=async()=>{let t=journal(S);try{const pv=JSON.parse(localStorage
   catch(e){$("expmsg").textContent="Автокопіювання заблоковане — виділіть текст нижче і скопіюйте.";
     let a=$("expout");if(!a){a=document.createElement("textarea");a.id="expout";a.readOnly=true;$("exp").parentNode.append(a)}a.value=t;a.focus();a.select()}};
 render();
-const fin=s=>{sample=s||null;ready=true;if(S.view==="stage")render()};
+const fin=s=>{sample=s||null;ready=true;$("offbar").hidden=!!sample;S.mode=sample?"з ШІ-тьютором":"без ШІ (самостійна робота)";save();if(S.view==="stage")render()};
 try{window.claude.use("sample").then(fin,()=>fin(null))}catch(e){fin(null)}
 }
 </script>
