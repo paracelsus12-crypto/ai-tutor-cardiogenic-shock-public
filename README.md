@@ -26,6 +26,8 @@ The expert panel rated responses from the version of the tutor frozen on 30 Nov 
 
 **Version 1.3 (23 Dec 2026).** Enter now inserts a new line instead of sending, because residents sent unfinished answers by accident; send with the button or Ctrl+Enter. Words where the model mixed Latin and Cyrillic letters are now fully converted to Cyrillic before display.
 
+**Version 1.4 (23 Dec 2026).** Residents reported that the stage summary listed points they had already named, and that some questions went beyond the stage (e.g. detailed echocardiography). The tutor now checks all of the resident's messages before calling a point missed, keeps questions within the stage's reference answer, and after "I don't know" gives a brief explanation instead of asking again.
+
 ## Utterance types
 
 | Type | Resident utterance | Expected tutor behaviour |
