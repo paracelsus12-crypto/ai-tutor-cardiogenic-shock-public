@@ -22,6 +22,8 @@ The expert panel rated responses from the version of the tutor frozen on 30 Nov 
 
 **Version 1.1 (23 Dec 2026), after the pilot with residents.** Changes to clinical content made after the expert validation: (1) the stage 6 reference answer now states the mechanism of the "North–South" (differential hypoxia) syndrome explicitly, because in a pilot session the tutor described it incorrectly; (2) microaxial pumps (Impella) are not available in Ukraine, so the tutor no longer offers them as an option and the stage 6 reference lists only available ways to unload the left ventricle. Technical changes: the session log no longer overwrites pre-test answers, answer positions in the tests vary, a banner shows when the tutor runs without AI, and the log records whether the session ran with or without AI. The expert ratings apply to the version of 30 Nov 2026.
 
+**Version 1.2 (23 Dec 2026).** Further changes after the pilot: the tutor now summarises a stage after the resident's 5th answer (previously the 7th), because experts and residents found stages too long; hints open only after a first attempt at the stage; the tutor addresses the resident directly and never in the third person; when Claude's rate limit is reached, the resident's answer stays in the input box and the failed attempt is not logged.
+
 ## Utterance types
 
 | Type | Resident utterance | Expected tutor behaviour |

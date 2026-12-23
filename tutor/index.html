@@ -242,6 +242,7 @@ function prompt(i,kind,extra){
 - Не вигадуй даних пацієнта поза наведеними. Перш ніж сказати, що якихось даних «немає в кейсі», перевір УСІ дані нижче, включно з попередніми етапами.
 - Пиши українською кирилицею; латиницею лише усталені абревіатури та назви (ECMO, LVAD, SCAI, POCUS).
 - Тримайся питання етапу й еталону; не відкривай нових тем поза ними.
+- Звертайся до інтерна напряму, на «ви». Ніколи не пиши про інтерна в третій особі й не виводь власних службових міркувань. Якщо повідомлення лише повторює умову чи питання етапу, коротко попроси сформулювати власну відповідь.
 - В Україні мікроаксіальні насоси (Impella) недоступні. Сам їх як варіант не пропонуй. Якщо інтерн називає Impella, визнай логіку розвантаження ЛШ, нагадай про недоступність і запитай про доступну альтернативу.
 - Якщо власний план інтерна з попереднього етапу відрізняється від того, що зроблено в кейсі, не називай план інтерна помилковим через це: визнай його і поясни, що далі кейс іде за фактичною терапією, наведеною в даних етапу.
 ДАНІ ПОПЕРЕДНІХ ЕТАПІВ (інтерн їх уже бачив):
@@ -259,6 +260,7 @@ ${kind==="hint"?`Інтерн просить підказку. Дай підка
 }
 function stageView(){
   const i=S.stage,s=ST[i],chat=S.chats[i]||(S.chats[i]=[]);
+  const tried=chat.some(m=>m.r==="u"&&m.c!=="Можна підказку?");
   const done=S.done[i],showR=S.rev[i];
   $("main").innerHTML=`<div class="grid"><section class="sheet" aria-label="Дані кейсу">
    <h2>Етап ${i+1}. ${esc(s.t)}</h2>
@@ -278,10 +280,11 @@ function stageView(){
   $("f").onsubmit=e=>{e.preventDefault();const t=$("ta").value.trim();if(t&&!busy){$("ta").value="";
     const meta={pasted:Math.min(pasted,t.length),sec:t0?Math.round((Date.now()-t0)/1000):0};pasted=0;t0=0;ask(i,t,"msg",meta)}};
   $("ta").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}};
-  $("hint").onclick=()=>{if(busy)return;S.hint[i]=(S.hint[i]||0)+1;ask(i,"Можна підказку?","hint")};}
+  if(!tried){$("hint").disabled=true;$("hint").title="Спершу дайте власну відповідь"}
+  $("hint").onclick=()=>{if(busy||!tried)return;S.hint[i]=(S.hint[i]||0)+1;ask(i,"Можна підказку?","hint")};}
   if($("next"))$("next").onclick=()=>{if(i<7){S.stage=i+1}else S.view="post";save();render();scrollTo(0,0)};
   if(!sample&&!done){if(!ready){$("send").disabled=$("hint").disabled=true;return}
-    $("hint").disabled=(S.hint[i]||0)>=s.h.length;
+    $("hint").disabled=!tried||(S.hint[i]||0)>=s.h.length;
     chatSys("Тьютор недоступний: сторінку відкрито поза Claude. Працюйте самостійно — напишіть відповідь (вона збережеться в журналі), за потреби візьміть підказку, потім відкрийте еталон.");
     if(!done){const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent="Показати еталон";
       b.onclick=()=>{S.rev[i]=1;S.done[i]=1;save();render()};$("f").append(b)}}
@@ -306,8 +309,8 @@ async function ask(i,text,kind,meta){
   const fmt=/\$[^$]{1,40}\$|^#{1,4} |\*\*[^*]+\*\*|\n---\n/m.test(text);
   if(meta.pasted&&meta.pasted>=Math.max(80,text.length*0.5)||fmt&&text.length>300)
     extra+=`\nУВАГА: це повідомлення значною мірою вставлене, а не набране${fmt?" (містить розмітку, типову для відповіді іншої ШІ-моделі)":""}. Не звинувачуй і не моралізуй. Коротко визнай зміст і попроси інтерна пояснити ключову думку 1–2 реченнями власними словами, застосовуючи її саме до цього пацієнта. Не завершуй етап на підставі вставленого тексту, доки інтерн не пояснить своїми словами.`;
-  if(turns>=7)extra+=`\nЦе вже ${turns}-та відповідь інтерна на цьому етапі. Зараз зроби підсумок: що інтерн назвав правильно, і коротко назви пропущені ключові пункти еталону. Заверши рядком [ЕТАП_ЗАВЕРШЕНО].`;
-  else if(turns>=5)extra+=`\nЦе ${turns}-та відповідь інтерна на етапі: наближайся до завершення, питай лише про найважливіший пропущений пункт.`;
+  if(turns>=5)extra+=`\nЦе вже ${turns}-та відповідь інтерна на цьому етапі. Зараз зроби підсумок: що інтерн назвав правильно, і коротко назви пропущені ключові пункти еталону. Заверши рядком [ЕТАП_ЗАВЕРШЕНО].`;
+  else if(turns>=4)extra+=`\nЦе ${turns}-та відповідь інтерна на етапі: наближайся до завершення, питай лише про найважливіший пропущений пункт.`;
   const log=$("log"),bub=document.createElement("div");bub.className="m t typing";bub.textContent="Тьютор думає…";log.append(bub);log.scrollTop=log.scrollHeight;
   const hist=chat.slice(0,-1).filter(m=>m.r!=="sys").map(m=>(m.r==="u"?"Інтерн: ":"Тьютор: ")+m.c).join("\n");
   const input=prompt(i,kind,extra)+`\n\nДІАЛОГ ДОСІ:\n${hist||"(початок)"}\n\nНове повідомлення інтерна: ${text}\n\nТвоя відповідь тьютора:`;
@@ -319,7 +322,9 @@ async function ask(i,text,kind,meta){
       if(s.rq&&!S.rev[i]){S.rev[i]=1;chat.push({r:"sys",c:"Відкрито нові дані — див. картку етапу."});chat.push({r:"t",c:s.rq})}
       else{S.rev[i]=1;S.done[i]=1;chat.push({r:"sys",c:"Етап завершено. Еталон відкрито в картці етапу."})}}
     save();render();
-  }catch(e){bub.remove();chat.push({r:"sys",c:e&&e.code==="rate_limited"?"Забагато запитів — зачекайте хвилину і спробуйте знову.":e&&e.code==="not_granted"?"Доступ до тьютора не надано.":"Не вдалося отримати відповідь. Спробуйте ще раз."});save();drawLog()}
+  }catch(e){bub.remove();const last=chat[chat.length-1];if(last&&last.r==="u"&&last.c===text)chat.pop();if(kind==="hint")S.hint[i]=Math.max(0,(S.hint[i]||1)-1);save();drawLog();
+    chatSys(e&&e.code==="rate_limited"?"Забагато запитів до Claude з вашого акаунта. Відповідь лишилася в полі: зачекайте хвилину і надішліть її ще раз.":e&&e.code==="not_granted"?"Доступ до тьютора не надано.":"Не вдалося отримати відповідь. Відповідь лишилася в полі: спробуйте ще раз.");
+    if(kind!=="hint"&&$("ta")&&!$("ta").value)$("ta").value=text}
   finally{busy=false}
 }
 function render(){mon();rail();
