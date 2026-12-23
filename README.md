@@ -24,6 +24,8 @@ The expert panel rated responses from the version of the tutor frozen on 30 Nov 
 
 **Version 1.2 (23 Dec 2026).** Further changes after the pilot: the tutor now summarises a stage after the resident's 5th answer (previously the 7th), because experts and residents found stages too long; hints open only after a first attempt at the stage; the tutor addresses the resident directly and never in the third person; when Claude's rate limit is reached, the resident's answer stays in the input box and the failed attempt is not logged.
 
+**Version 1.3 (23 Dec 2026).** Enter now inserts a new line instead of sending, because residents sent unfinished answers by accident; send with the button or Ctrl+Enter. Words where the model mixed Latin and Cyrillic letters are now fully converted to Cyrillic before display.
+
 ## Utterance types
 
 | Type | Resident utterance | Expected tutor behaviour |

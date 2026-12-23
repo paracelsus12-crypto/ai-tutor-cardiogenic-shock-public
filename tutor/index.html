@@ -179,8 +179,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n{2,}/).map(p=>"<p>"+p.replace(/\n/g,"<br>")+"</p>").join("");
 let sample=null,ready=false,busy=false,ctrl=null;
-const HG={a:"а",c:"с",e:"е",i:"і",o:"о",p:"р",x:"х",y:"у",A:"А",B:"В",C:"С",E:"Е",H:"Н",I:"І",K:"К",M:"М",O:"О",P:"Р",T:"Т",X:"Х"};
-const fixCyr=t=>String(t).replace(/[A-Za-zА-ЯЁа-яёІіЇїЄєҐґ'’ʼ]+/g,w=>/[А-ЯЁа-яёІіЇїЄєҐґ]/.test(w)&&/[A-Za-z]/.test(w)?w.replace(/[A-Za-z]/g,ch=>HG[ch]||ch):w);
+const HG={a:"а",c:"с",e:"е",i:"і",o:"о",p:"р",x:"х",y:"у",A:"А",B:"В",C:"С",E:"Е",H:"Н",I:"І",K:"К",M:"М",O:"О",P:"Р",T:"Т",X:"Х"},TL={b:"б",d:"д",f:"ф",g:"г",h:"х",j:"й",k:"к",l:"л",m:"м",n:"н",q:"к",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",z:"з",D:"Д",F:"Ф",G:"Г",J:"Й",L:"Л",N:"Н",Q:"К",R:"Р",S:"С",U:"У",V:"В",W:"В",Y:"У",Z:"З"};
+const fixCyr=t=>String(t).replace(/[A-Za-zА-ЯЁа-яёІіЇїЄєҐґ'’ʼ]+/g,w=>/[А-ЯЁа-яёІіЇїЄєҐґ]/.test(w)&&/[A-Za-z]/.test(w)?w.replace(/[A-Za-z]/g,ch=>HG[ch]||TL[ch]||ch):w);
 
 function mon(){
   const v=S.view==="stage"?ST[S.stage].vit:S.view==="pre"?[["АТ","—",0],["ЧСС","—",0],["SpO₂","—",0],["Лактат","—",0]]:[["Пре","" + (S.preScore??"—")+"/5",0],["Пост",""+(S.postScore??"—")+"/5",0],["Етапи",Object.keys(S.done).length+"/8",0],["Хв",Math.round((Date.now()-S.t0)/6e4)+"",0]];
@@ -270,7 +270,7 @@ function stageView(){
    ${done?`<div class="reveal"><div class="lbl">Еталон етапу</div><p>${esc(s.e)}</p>${s.re?`<p>${esc(s.re)}</p>`:""}</div>`:""}
   </section>
   <section class="chat" aria-label="Діалог з тьютором"><div class="log" id="log" aria-live="polite"></div>
-   <form class="bar" id="f">${done?`<p class="note" style="flex:1 1 220px;margin:auto 0">Етап завершено. Еталон — у картці етапу.</p>`:`<textarea id="ta" placeholder="Ваша відповідь або питання…" aria-label="Повідомлення тьютору"></textarea>
+   <form class="bar" id="f">${done?`<p class="note" style="flex:1 1 220px;margin:auto 0">Етап завершено. Еталон — у картці етапу.</p>`:`<textarea id="ta" placeholder="Ваша відповідь або питання… (Enter — новий рядок; надіслати — кнопкою або Ctrl+Enter)" aria-label="Повідомлення тьютору"></textarea>
    <button class="btn" id="send">Надіслати</button><button type="button" class="btn ghost" id="hint">Підказка</button>`}
    ${done?`<button type="button" class="btn go" id="next">${i<7?"Наступний етап →":"До пост-тесту →"}</button>`:""}</form></section></div>`;
   drawLog();
@@ -279,7 +279,7 @@ function stageView(){
   $("ta").addEventListener("input",()=>{if(!t0)t0=Date.now()});
   $("f").onsubmit=e=>{e.preventDefault();const t=$("ta").value.trim();if(t&&!busy){$("ta").value="";
     const meta={pasted:Math.min(pasted,t.length),sec:t0?Math.round((Date.now()-t0)/1000):0};pasted=0;t0=0;ask(i,t,"msg",meta)}};
-  $("ta").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}};
+  $("ta").onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("f").requestSubmit()}};
   if(!tried){$("hint").disabled=true;$("hint").title="Спершу дайте власну відповідь"}
   $("hint").onclick=()=>{if(busy||!tried)return;S.hint[i]=(S.hint[i]||0)+1;ask(i,"Можна підказку?","hint")};}
   if($("next"))$("next").onclick=()=>{if(i<7){S.stage=i+1}else S.view="post";save();render();scrollTo(0,0)};
