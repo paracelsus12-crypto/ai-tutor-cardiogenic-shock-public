@@ -20,6 +20,8 @@ This repository holds the tutor, the materials for its expert-panel validation a
 
 The expert panel rated responses from the version of the tutor frozen on 30 Nov 2026 (claude.ai artifact version `1796074634-dfec`). For this public release, the narrative text of the case was rewritten in the authors' own words, and a few incidental patient details were changed (age, duration of symptoms, wording of the medical history). The clinical data the scenarios depend on (vital signs, laboratory values, imaging, treatment doses, timeline of devices), the tutor's rules, the hints and the reference answers are unchanged. One sentence of the stage 7 reference answer was reworded so it no longer quotes the source. The validated version is available from the authors on request.
 
+**Version 1.1 (23 Dec 2026), after the pilot with residents.** Changes to clinical content made after the expert validation: (1) the stage 6 reference answer now states the mechanism of the "North–South" (differential hypoxia) syndrome explicitly, because in a pilot session the tutor described it incorrectly; (2) microaxial pumps (Impella) are not available in Ukraine, so the tutor no longer offers them as an option and the stage 6 reference lists only available ways to unload the left ventricle. Technical changes: the session log no longer overwrites pre-test answers, answer positions in the tests vary, a banner shows when the tutor runs without AI, and the log records whether the session ran with or without AI. The expert ratings apply to the version of 30 Nov 2026.
+
 ## Utterance types
 
 | Type | Resident utterance | Expected tutor behaviour |
