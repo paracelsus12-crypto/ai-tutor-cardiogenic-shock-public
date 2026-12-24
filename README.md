@@ -28,6 +28,8 @@ The expert panel rated responses from the version of the tutor frozen on 30 Nov 
 
 **Version 1.4 (23 Dec 2026).** Residents reported that the stage summary listed points they had already named, and that some questions went beyond the stage (e.g. detailed echocardiography). The tutor now checks all of the resident's messages before calling a point missed, keeps questions within the stage's reference answer, and after "I don't know" gives a brief explanation instead of asking again.
 
+**Version 1.5 (24 Dec 2026).** The tutor must not attribute to the resident anything the resident did not write; facts from the reference answer are given as the tutor's own clarification. A recurring model misspelling of "ендоміокардіальн…" is corrected on display.
+
 ## Utterance types
 
 | Type | Resident utterance | Expected tutor behaviour |
