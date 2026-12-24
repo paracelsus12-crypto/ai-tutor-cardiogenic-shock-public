@@ -30,6 +30,8 @@ The expert panel rated responses from the version of the tutor frozen on 30 Nov 
 
 **Version 1.5 (24 Dec 2026).** The tutor must not attribute to the resident anything the resident did not write; facts from the reference answer are given as the tutor's own clarification. A recurring model misspelling of "ендоміокардіальн…" is corrected on display.
 
+**Version 1.6 (25 Dec 2026).** The tutor revealed the case outcome (LVAD explanted at 6 months) during stage 7, before the resident saw it, because the outcome was in the hidden reference answer. It was removed from that reference answer, and a rule now forbids revealing the later course of the case.
+
 ## Utterance types
 
 | Type | Resident utterance | Expected tutor behaviour |
